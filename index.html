@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name — Aerospace Engineer</title>
+  <meta name="description" content="Aerospace engineering student at USYD. Rocketry, astrophotography, human spaceflight.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:      #07090f;
+      --bg2:     #0d1018;
+      --bg3:     #12151e;
+      --text:    #dedad2;
+      --muted:   #565660;
+      --soft:    #9a9890;
+      --accent:  #c4aa80;
+      --border:  rgba(255,255,255,0.07);
+      --border2: rgba(255,255,255,0.12);
+      --sans:    'IBM Plex Mono', monospace;
+      --serif:   'Cormorant Garamond', Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    /* subtle noise grain */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.028;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ── NAV ── */
+    nav {
+      padding: 2.25rem 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-id {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 7rem 0 6rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-tag {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: rise 0.9s 0.05s ease forwards;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(3.2rem, 9vw, 5.8rem);
+      font-weight: 300;
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: rise 0.9s 0.15s ease forwards;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      color: var(--soft);
+      max-width: 440px;
+      line-height: 1.9;
+      opacity: 0;
+      animation: rise 0.9s 0.25s ease forwards;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 5rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .sec-label {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sec-label::after {
+      content: '';
+      display: block;
+      height: 1px;
+      width: 40px;
+      background: var(--accent);
+      opacity: 0.4;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+      color: var(--text);
+    }
+
+    p {
+      color: var(--soft);
+      margin-bottom: 1rem;
+      max-width: 560px;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    /* ── PROJECTS ── */
+    .project-list {
+      margin-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .project {
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+      align-items: start;
+      transition: background 0.15s;
+    }
+
+    /* optional: give projects a hover link feel */
+    .project a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .project-name {
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 400;
+      margin-bottom: 0.25rem;
+    }
+
+    .project-detail {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 0;
+      max-width: 480px;
+    }
+
+    .project-date {
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.55;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(196,170,128,0.25);
+      padding: 2px 7px;
+      border-radius: 2px;
+      margin-top: 6px;
+      margin-right: 4px;
+    }
+
+    /* ── LOG ── */
+    .log-list {
+      margin-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .log-entry {
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 1.5rem;
+      align-items: baseline;
+    }
+
+    .log-date {
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.6;
+      white-space: nowrap;
+    }
+
+    .log-text {
+      font-size: 13px;
+      color: var(--soft);
+      margin: 0;
+      max-width: 100%;
+    }
+
+    /* ── CONTACT ── */
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 2rem;
+      margin-top: 2rem;
+    }
+
+    .links a {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border2);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .links a:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .foot-text {
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.45;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 520px) {
+      .wrap { padding: 0 1.25rem; }
+      h1 { font-size: 2.8rem; }
+      .nav-links { gap: 1.25rem; }
+      .log-entry { grid-template-columns: 1fr; gap: 0.25rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <a class="nav-id" href="/">Your Name</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#log">Log</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <p class="hero-tag">Aerospace · Sydney · 2026</p>
+    <h1>Building toward<br><em>orbit.</em></h1>
+    <p class="hero-sub">
+      Aeronautical &amp; Space Engineering at USYD.
+      Rocketry. Astrophotography. Pilot in training.
+      Interested in human spaceflight the long way.
+    </p>
+  </div>
+
+  <!-- ── ABOUT ── -->
+  <section id="about">
+    <p class="sec-label">About</p>
+    <p>
+      I'm a first-year aerospace engineering student at the University of Sydney,
+      working across the technical and operational sides of spaceflight. On the rocketry team
+      I work on [structures / propulsion — update this], competing toward AURC and eventually
+      Spaceport America Cup.
+    </p>
+    <p>
+      I shoot astrophotography from Sydney and dark-sky sites in regional NSW —
+      deep-sky objects, mostly. The two interests are connected more than they look.
+    </p>
+    <p>
+      The longer-term goal is human spaceflight, civilian or otherwise.
+      That shapes what I study, what I fly, and what I build.
+    </p>
+  </section>
+
+  <!-- ── PROJECTS ── -->
+  <section id="projects">
+    <p class="sec-label">Projects</p>
+    <div class="project-list">
+
+      <div class="project">
+        <div>
+          <p class="project-name">USYD Rocketry Team</p>
+          <p class="project-detail">
+            [Sub-team] work on the 2026 competition vehicle. AURC target.
+            Update this with specifics as the year develops.
+          </p>
+          <span class="tag">Propulsion</span>
+          <span class="tag">Structures</span>
+        </div>
+        <span class="project-date">2026 –</span>
+      </div>
+
+      <div class="project">
+        <div>
+          <p class="project-name">Astrophotography</p>
+          <p class="project-detail">
+            Long-exposure deep-sky imaging. Equipment, targets, and process notes on Instagram.
+          </p>
+          <span class="tag">Imaging</span>
+        </div>
+        <span class="project-date">2022 –</span>
+      </div>
+
+      <!-- add more projects here as they come -->
+
+    </div>
+  </section>
+
+  <!-- ── LOG ── -->
+  <!--
+    The log section is your lightweight alternative to blog posts.
+    One or two lines, dated. No performance required.
+    Add entries at the top (newest first).
+  -->
+  <section id="log">
+    <p class="sec-label">Log</p>
+    <p>Short notes on what I'm doing. No polish intended.</p>
+    <div class="log-list">
+
+      <div class="log-entry">
+        <span class="log-date">Apr 2026</span>
+        <p class="log-text">Accepted onto USYD rocketry team. Starting on [sub-team].</p>
+      </div>
+
+      <div class="log-entry">
+        <span class="log-date">Apr 2026</span>
+        <p class="log-text">PPL enrolment this summer — first lesson booked.</p>
+      </div>
+
+      <!-- newest entries go at the top -->
+
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section id="contact">
+    <p class="sec-label">Contact</p>
+    <p>
+      Open to research conversations, internship discussions, and anything
+      space-adjacent. Email is best.
+    </p>
+    <div class="links">
+      <a href="mailto:you@yourdomain.com">Email</a>
+      <a href="https://github.com/yourhandle" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://instagram.com/yourhandle" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </section>
+
+  <footer>
+    <span class="foot-text">Updated Apr 2026</span>
+    <span class="foot-text">Sydney, AU</span>
+  </footer>
+
+</div>
+</body>
+</html>
